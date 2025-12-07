@@ -1,9 +1,6 @@
-package cs112.ud3;
+package cs112.ud3.controllers;
 
-import javafx.fxml.FXML;
-import javafx.scene.control.Label;
-
-public class HelloController {
+/*public class HelloController {
     @FXML
     private Label welcomeText;
 
@@ -11,4 +8,4 @@ public class HelloController {
     protected void onHelloButtonClick() {
         welcomeText.setText("Welcome to JavaFX Application!");
     }
-}
+}*/

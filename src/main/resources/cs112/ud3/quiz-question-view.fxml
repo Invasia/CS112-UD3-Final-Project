@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="279.0" prefWidth="525.0" style="-fx-background-color: white; -fx-border-color: #C8C8C8; -fx-border-width: 2;" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cs112.ud2.controllers.QuizQuestionController">
+    <!-- ToggleGroup defined for radio buttons -->
+    <fx:define>
+        <ToggleGroup fx:id="choicesToggleGroup" />
+    </fx:define>
+    <center>
+        <HBox alignment="CENTER_LEFT" prefHeight="223.0" prefWidth="437.0" spacing="18.0" BorderPane.alignment="CENTER">
+            <children>
+                <ImageView fx:id="errorIcon" fitHeight="63.0" fitWidth="72.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@../../icons/networkErrorIcon.png" />
+                    </image>
+                    <HBox.margin>
+                        <Insets bottom="80.0" />
+                    </HBox.margin></ImageView>
+            <VBox alignment="CENTER_LEFT" prefHeight="210.0" prefWidth="410.0">
+               <children>
+                  <Label fx:id="questionTrackerLabel" prefHeight="17.0" prefWidth="404.0" text="questionTrackerLabel" />
+                  <Label fx:id="detailsLabel" prefHeight="45.0" prefWidth="398.0" text="detailsLabel" wrapText="true" />
+                  <Label fx:id="questionPromptLabel" prefHeight="17.0" prefWidth="398.0" text="questionPromptLabel" />
+                  <VBox prefHeight="67.0" prefWidth="335.0">
+                     <children>
+                        <!-- Wrapped Radio buttons in ToggleGroup -->
+                         <RadioButton fx:id="choiceARadio" mnemonicParsing="false" text="choiceARadio" toggleGroup="$choicesToggleGroup"/>
+                         <RadioButton fx:id="choiceBRadio" mnemonicParsing="false" text="choiceBRadio" toggleGroup="$choicesToggleGroup" />
+                         <RadioButton fx:id="choiceCRadio" mnemonicParsing="false" text="choiceCRadio" toggleGroup="$choicesToggleGroup" />
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+            </children>
+            <opaqueInsets>
+                <Insets />
+            </opaqueInsets>
+            <padding>
+                <Insets left="20.0" />
+            </padding>
+        </HBox>
+    </center>
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" prefHeight="65.0" prefWidth="529.0" style="-fx-background-color: #F2F2F2; -fx-border-color: #D9D9D9 transparent transparent transparent; -fx-border-width: 1 0 0 0;" BorderPane.alignment="CENTER_RIGHT">
+            <children>
+            <Label fx:id="feedbackLabel" maxHeight="-Infinity" maxWidth="350.0" minWidth="350.0" prefWidth="350.0" text="feedbackLabel" textOverrun="CLIP" wrapText="true" HBox.hgrow="NEVER">
+               <HBox.margin>
+                  <Insets left="40.0" />
+               </HBox.margin></Label>
+                <Region prefWidth="20.0" HBox.hgrow="ALWAYS" />
+            <Button fx:id="submitButton" contentDisplay="CENTER" mnemonicParsing="false" onAction="#onSubmitButtonClicked" prefWidth="80.0" text="Submit" HBox.hgrow="NEVER" />
+            </children>
+            <padding>
+                <Insets bottom="10.0" left="8.0" right="8.0" top="20.0" />
+            </padding>
+         <BorderPane.margin>
+            <Insets />
+         </BorderPane.margin>
+        </HBox>
+    </bottom>
+</BorderPane>

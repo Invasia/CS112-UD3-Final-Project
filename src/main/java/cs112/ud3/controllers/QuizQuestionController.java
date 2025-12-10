@@ -26,6 +26,8 @@ public class QuizQuestionController {
     @FXML
     private Label questionTrackerLabel;
     @FXML
+    private Label originAndCodeLabel;
+    @FXML
     private Label detailsLabel;
     @FXML
     private Label questionPromptLabel;
@@ -61,6 +63,7 @@ public class QuizQuestionController {
         //Update question count tracker
         questionTrackerLabel.setText("Question " + (session.getCurrentIndex() + 1) + " of " + session.getTotalQuestions());
 
+        originAndCodeLabel.setText(currentQuestion.getOrigin() + " #" + currentQuestion.getCode());
         detailsLabel.setText(currentQuestion.getTitle() + "\n" + currentQuestion.getDetails());
         questionPromptLabel.setText(currentQuestion.getPrompt());
 
@@ -73,6 +76,11 @@ public class QuizQuestionController {
         //Reset selection
         choicesToggleGroup.selectToggle(null);
         submitButton.setDisable(true);
+
+        //Re-enable choices for next question
+        choiceARadio.setDisable(false);
+        choiceBRadio.setDisable(false);
+        choiceCRadio.setDisable(false);
 
         //Reset feedback
         feedbackLabel.setText("");
@@ -87,27 +95,30 @@ public class QuizQuestionController {
     }
 
     private void updateIconFor(ErrorMessage currentQuestion) {
-        String origin = currentQuestion.getOrigin();
-        String iconPath;
+        String filename;
 
-        switch (origin) {
+        switch (currentQuestion.getOrigin()) {
             case "NetworkError":
-                iconPath = "/cs112/ud3/icons/networkErrorIcon.png";
+                filename = "networkErrorIcon.png";
                 break;
 
             case "UserError":
-                iconPath = "/cs112/ud3/icons/userErrorIcon.png";
+                filename = "userErrorIcon.png";
                 break;
 
             case "FileError":
-                iconPath = "/cs112/ud3/icons/fileErrorIcon.png";
+                filename = "fileErrorIcon.png";
                 break;
 
             default:
-                iconPath = "/cs112/ud3/icons/introErrorIcon.png";
+                filename = "introErrorIcon.png";
         }
 
-        errorIcon.setImage(new Image(iconPath));
+        String path = "/icons/" + filename;
+
+        System.out.println("Loading icon: " + path); //for debugging
+
+        errorIcon.setImage(new Image(getClass().getResourceAsStream(path)));
     }
 
     @FXML
@@ -144,6 +155,11 @@ public class QuizQuestionController {
 
             feedbackLabel.setVisible(true);
             feedbackLabel.setManaged(true);
+
+            //Freeze choices during feedback phase
+            choiceARadio.setDisable(true);
+            choiceBRadio.setDisable(true);
+            choiceCRadio.setDisable(true);
 
             submitButton.setText("OK");
             showingFeedback = true;

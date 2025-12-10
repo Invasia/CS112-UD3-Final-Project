@@ -4,6 +4,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="279.0" prefWidth="525.0" style="-fx-background-color: white; -fx-border-color: #C8C8C8; -fx-border-width: 2;" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cs112.ud3.controllers.QuizQuestionController">
     <!-- ToggleGroup defined for radio buttons -->
@@ -23,12 +24,22 @@
             <VBox alignment="CENTER_LEFT" prefHeight="210.0" prefWidth="410.0">
                <children>
                   <Label fx:id="questionTrackerLabel" prefHeight="17.0" prefWidth="404.0" text="questionTrackerLabel" />
-                  <Label fx:id="detailsLabel" prefHeight="45.0" prefWidth="398.0" text="detailsLabel" wrapText="true" />
+                  <Label fx:id="originAndCodeLabel" text="originAndCodeLabel" textFill="#555555">
+                     <font>
+                        <Font size="11.0" />
+                     </font></Label>
+                  <Label fx:id="detailsLabel" prefHeight="60.0" prefWidth="398.0" text="detailsLabel" wrapText="true">
+                     <font>
+                        <Font name="System Italic" size="12.0" />
+                     </font></Label>
                   <Label fx:id="questionPromptLabel" prefHeight="17.0" prefWidth="398.0" text="questionPromptLabel" />
                   <VBox prefHeight="67.0" prefWidth="335.0">
                      <children>
                         <!-- Wrapped Radio buttons in ToggleGroup -->
-                         <RadioButton fx:id="choiceARadio" mnemonicParsing="false" text="choiceARadio" toggleGroup="$choicesToggleGroup"/>
+                         <RadioButton fx:id="choiceARadio" mnemonicParsing="false" text="choiceARadio">
+                           <toggleGroup>
+                              <ToggleGroup fx:id="choicesToggleGroup" />
+                           </toggleGroup></RadioButton>
                          <RadioButton fx:id="choiceBRadio" mnemonicParsing="false" text="choiceBRadio" toggleGroup="$choicesToggleGroup" />
                          <RadioButton fx:id="choiceCRadio" mnemonicParsing="false" text="choiceCRadio" toggleGroup="$choicesToggleGroup" />
                      </children>

@@ -8,6 +8,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -41,9 +42,11 @@ public class ResultsController {
         scoreLabel.setText(session.getScore() + "/" + session.getTotalQuestions());
 
         //Diagnosis/Advice is hidden until buttons are clicked
+        diagnosisLabel.setWrapText(true);
         diagnosisLabel.setVisible(false);
         diagnosisLabel.setManaged(false);
 
+        adviceLabel.setWrapText(true);
         adviceLabel.setVisible(false);
         adviceLabel.setManaged(false);
     }
@@ -75,7 +78,7 @@ public class ResultsController {
 
     @FXML
     protected void onReportButtonClicked() throws IOException {
-        FXMLLoader loader = new FXMLLoader(MainApplication.class.getResource("beta-overview-view.fxml"));
+        FXMLLoader loader = new FXMLLoader(MainApplication.class.getResource("overview-view.fxml"));
 
         Scene scene = new Scene(loader.load());
 
@@ -87,7 +90,8 @@ public class ResultsController {
         popup.setTitle("Quiz Overview");
         popup.setResizable(true);
         popup.setScene(scene);
-        popup.show();
+        popup.initModality(Modality.APPLICATION_MODAL);
+        popup.showAndWait();
     }
 
     @FXML

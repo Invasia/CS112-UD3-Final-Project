@@ -11,6 +11,7 @@ import javafx.scene.control.Separator;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
 public class OverviewController {
@@ -30,6 +31,8 @@ public class OverviewController {
 
     private void buildOverview() {
         contentVBox.getChildren().clear();
+        contentVBox.setSpacing(15);
+        scrollPane.setFitToWidth(true);
 
         for (int i = 0; i < session.getTotalQuestions(); i++) {
 
@@ -41,6 +44,7 @@ public class OverviewController {
             VBox card = buildCard(currentQuestion, i + 1, chosenIndex, correct);
 
             contentVBox.getChildren().add(card);
+            VBox.setVgrow(card, Priority.NEVER);
             contentVBox.getChildren().add(new Separator());
         }
     }
@@ -62,19 +66,28 @@ public class OverviewController {
                 filename = "introErrorIcon.png";
         }
 
-        java.net.URL url = getClass().getResource("/icons/" + filename);
+        String path = "/icons/" + filename;
+        System.out.println("Loading icon: " + path); //for debugging
 
-        Image image;
-        if (url != null) {
-            image = new Image(url.toString());
-        } else {
-            System.out.println("WARNING: Could not load icon: " + filename);
-            image = new Image("");
+        Image image = null;
+        try (var stream = getClass().getResourceAsStream(path)) {
+            if (stream != null) {
+                image = new Image(stream);
+            } else {
+                System.out.println("WARNING: Could not load icon: " + path);
+            }
+        } catch (Exception e) {
+            System.out.println("Error loading icon at: " + path + ": " + e.getMessage());
         }
 
+
         ImageView icon = new ImageView(image);
-        icon.setFitWidth(40);
-        icon.setFitHeight(40);
+        if (image != null && !image.isError()) {
+            icon.setImage(image);
+            icon.setFitWidth(40);
+            icon.setFitHeight(40);
+            icon.setPreserveRatio(true);
+        }
 
         return icon;
     }
@@ -93,6 +106,7 @@ public class OverviewController {
         //Question text information
         Label originAndCode = new Label(currentQuestion.getOrigin() + " #" + currentQuestion.getCode());
         Label title = new Label(currentQuestion.getTitle());
+        title.setWrapText(true);
         Label details = new Label(currentQuestion.getDetails());
         details.setWrapText(true);
         Label prompt = new Label(currentQuestion.getPrompt());
@@ -130,6 +144,9 @@ public class OverviewController {
         }
 
         card.getChildren().addAll(header, originAndCode, title, details, prompt, choiceA, choiceB, choiceC, feedback);
+
+        card.setFillWidth(true);
+        card.setMaxWidth(Double.MAX_VALUE);
 
         return card;
     }

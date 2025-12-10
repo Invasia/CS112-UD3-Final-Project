@@ -1,6 +1,7 @@
 package cs112.ud3.controllers;
 
 import cs112.ud3.MainApplication;
+import cs112.ud3.models.QuizSession;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -18,18 +19,20 @@ public class StartupController {
 
     @FXML
     protected void onOKButtonClicked(ActionEvent actionEvent) throws IOException {
-        System.out.println("OK button clicked!");
-        //get quiz questions as new scene
-        Parent quizQuestionView = FXMLLoader.load(MainApplication.class.getResource("quiz-question-view.fxml"));
-        Scene quizQuestionViewScene = new Scene(quizQuestionView);
+        //get quiz questions as new scene via FXMLLoader (not static .load() method)
+        FXMLLoader loader = new FXMLLoader(MainApplication.class.getResource("quiz-question-view.fxml"));
+        Parent root = loader.load();
 
-        //get stage
+        //create new QuizSession
+        QuizSession session = new QuizSession();
+
+        //pass session to QuizQuestionController scene
+        QuizQuestionController controller = loader.getController();
+        controller.setSession(session);
+
+        //switch scene
         Stage window = (Stage) ((Node)actionEvent.getSource()).getScene().getWindow();
-
-        //set the scene
-        window.setScene(quizQuestionViewScene);
-
-        //show the stage
+        window.setScene(new Scene(root));
         window.show();
     }
 }

@@ -1,14 +1,21 @@
 package cs112.ud3.controllers;
 
+import cs112.ud3.MainApplication;
 import cs112.ud3.models.ErrorMessage;
-import cs112.ud3.models.NetworkError;
+import cs112.ud3.models.QuizSession;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.ToggleGroup;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.stage.Stage;
 
 import java.io.IOException;
 
@@ -38,43 +45,69 @@ public class QuizQuestionController {
     @FXML
     private Button submitButton;
 
-    private ErrorMessage sampleQuestion;
+    private QuizSession session;
 
     //Feedback shown after 'Submit' is clicked and button becomes 'OK', otherwise not shown while 'Submit' button is active
     private boolean showingFeedback = false;
 
-    @FXML
-    public void initialize() {
-        //Load one question from model class
-        sampleQuestion = new NetworkError(3);
+    public void setSession(QuizSession session) {
+        this.session = session;
+        loadQuestion();
+    }
 
-        questionTrackerLabel.setText("Question 1 of 20");
-        detailsLabel.setText(sampleQuestion.getTitle() + "\n" + sampleQuestion.getDetails());
-        questionPromptLabel.setText(sampleQuestion.getPrompt());
+    private void loadQuestion() {
+        ErrorMessage currentQuestion = session.getCurrentQuestion();
 
-        String[] choices = sampleQuestion.getChoices();
+        //Update question count tracker
+        questionTrackerLabel.setText("Question " + (session.getCurrentIndex() + 1) + " of " + session.getTotalQuestions());
+
+        detailsLabel.setText(currentQuestion.getTitle() + "\n" + currentQuestion.getDetails());
+        questionPromptLabel.setText(currentQuestion.getPrompt());
+
+        //Update choices
+        String[] choices = currentQuestion.getChoices();
         choiceARadio.setText(choices[0]);
         choiceBRadio.setText(choices[1]);
         choiceCRadio.setText(choices[2]);
 
-        //Feedback hidden initially
-        feedbackLabel.setText("");
-        feedbackLabel.setVisible(false);
-        feedbackLabel.setManaged(false); //ensures layout won't be changed or reversed to default or whichever
-
-
-        //Submit disabled until user selects choice/radio button
-        submitButton.setText("Submit");
+        //Reset selection
+        choicesToggleGroup.selectToggle(null);
         submitButton.setDisable(true);
 
-        //User selects a choice, then Submit becomes enabled and clickable
-        choicesToggleGroup.selectedToggleProperty().addListener((obs, oldToggle, newToggle) -> {
-            if (!showingFeedback) {
-                submitButton.setDisable(newToggle == null);
-            }
-        });
+        //Reset feedback
+        feedbackLabel.setText("");
+        feedbackLabel.setVisible(false);
+        feedbackLabel.setManaged(false);
 
-        feedbackLabel.setWrapText(true);
+        showingFeedback = false;
+        submitButton.setText("Submit");
+
+        //Update icon
+        updateIconFor(currentQuestion);
+    }
+
+    private void updateIconFor(ErrorMessage currentQuestion) {
+        String origin = currentQuestion.getOrigin();
+        String iconPath;
+
+        switch (origin) {
+            case "NetworkError":
+                iconPath = "/cs112/ud3/icons/networkErrorIcon.png";
+                break;
+
+            case "UserError":
+                iconPath = "/cs112/ud3/icons/userErrorIcon.png";
+                break;
+
+            case "FileError":
+                iconPath = "/cs112/ud3/icons/fileErrorIcon.png";
+                break;
+
+            default:
+                iconPath = "/cs112/ud3/icons/introErrorIcon.png";
+        }
+
+        errorIcon.setImage(new Image(iconPath));
     }
 
     @FXML
@@ -83,20 +116,27 @@ public class QuizQuestionController {
             //Submit phase
             RadioButton selectedToggle = (RadioButton) choicesToggleGroup.getSelectedToggle();
 
-            int choiceIndex;
+            int chosenIndex;
 
             if (selectedToggle == choiceARadio) {
-                choiceIndex = 0;
+                chosenIndex = 0;
             } else if (selectedToggle == choiceBRadio) {
-                choiceIndex = 1;
+                chosenIndex = 1;
             } else {
-                choiceIndex = 2;
+                chosenIndex = 2;
             }
 
-            int correctIndex = sampleQuestion.getCorrectChoiceIndex();
-            RadioButton correctRadio = (correctIndex == 0) ? choiceARadio : (correctIndex == 1) ? choiceBRadio : choiceCRadio;
+            //Record answer in the session
+            session.recordAnswer(chosenIndex);
 
-            if(choiceIndex == correctIndex) {
+            //Get correct choice text
+            int correctIndex = session.getCurrentQuestion().getCorrectChoiceIndex();
+            RadioButton correctRadio = (correctIndex == 0 ? choiceARadio :
+                                        correctIndex == 1 ? choiceBRadio :
+                                        choiceCRadio);
+
+            //Feedback label manager
+            if(chosenIndex == correctIndex) {
                 feedbackLabel.setText("✅ Correct!");
             } else {
                 feedbackLabel.setText("❌ Incorrect!\nCorrect answer: " + correctRadio.getText());
@@ -108,19 +148,46 @@ public class QuizQuestionController {
             submitButton.setText("OK");
             showingFeedback = true;
             return;
-
         }
+
         //OK phase
-        choicesToggleGroup.selectToggle(null);
+        boolean moreQuestions = session.advance(); //true = continue
+
+        if (moreQuestions) {
+            loadQuestion();
+        } else {
+            loadResultsScreen(actionEvent);
+        }
+    }
+
+    protected void loadResultsScreen(ActionEvent actionEvent) throws IOException {
+        FXMLLoader loader = new FXMLLoader(MainApplication.class.getResource("results-view.fxml"));
+        Scene resultsScene = new Scene(loader.load());
+
+        //Pass session to ResultsController
+        ResultsController controller = loader.getController();
+        controller.setSession(session);
+        Stage window = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
+        window.setScene(resultsScene);
+        window.show();
+    }
+
+    @FXML
+    public void initialize() {
+        //Submit disabled until user selects choice/radio button
         submitButton.setDisable(true);
 
-        feedbackLabel.setVisible(false);
-        feedbackLabel.setManaged(false);
-        feedbackLabel.setText("");
+        //User selects a choice, then Submit becomes enabled and clickable
+        choicesToggleGroup.selectedToggleProperty().addListener((obs, oldVal, newVal) -> {
+            if (!showingFeedback) {
+                submitButton.setDisable(newVal == null);
+            }
+        });
 
-        submitButton.setText("Submit");
-        showingFeedback = false;
-        }
+        feedbackLabel.setWrapText(true);
+    }
+
+
 
 }
 

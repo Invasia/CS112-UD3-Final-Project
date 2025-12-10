@@ -90,6 +90,16 @@ public class QuizSession {
     }
 
     /**
+     * Gets entire list of ErrorMessage objects for this session.
+     * Needed by ResultsController so it can call diagnosis/advice on any model object
+     *
+     * @return list of ErrorMessage questions used in this quiz session
+     */
+    public List<ErrorMessage> getQuestions() {
+        return questions;
+    }
+
+    /**
      * Gets current question the user is currently on.
      *
      * @return the active ErrorMessage object at the current index

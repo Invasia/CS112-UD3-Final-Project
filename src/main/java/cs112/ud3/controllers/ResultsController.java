@@ -75,7 +75,7 @@ public class ResultsController {
 
     @FXML
     protected void onReportButtonClicked() throws IOException {
-        FXMLLoader loader = new FXMLLoader(MainApplication.class.getResource("overview-view.fxml"));
+        FXMLLoader loader = new FXMLLoader(MainApplication.class.getResource("beta-overview-view.fxml"));
 
         Scene scene = new Scene(loader.load());
 

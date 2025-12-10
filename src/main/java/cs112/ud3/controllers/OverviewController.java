@@ -1,75 +1,136 @@
 package cs112.ud3.controllers;
 
+import cs112.ud3.models.ErrorMessage;
+import cs112.ud3.models.QuizSession;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
+import javafx.geometry.Insets;
 import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
-import javafx.scene.control.ToggleGroup;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.control.Separator;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-
-import java.io.IOException;
 
 public class OverviewController {
     @FXML
-    private VBox vBox;
-
+    private ScrollPane scrollPane;
     @FXML
-    private BorderPane borderPane;
+    private VBox contentVBox;
 
-    @FXML
-    private ImageView errorIcon1;
+    private QuizSession session;
 
-    @FXML
-    private Label questionTrackerLabel1;
+    public void setSession(QuizSession session) {
+        this.session = session;
 
-    @FXML
-    private Label detailsLabel1;
-    @FXML
-    private Label questionPromptLabel1;
+        //Build all question cards
+        buildOverview();
+    }
 
-    @FXML
-    private RadioButton choiceARadio1;
-    @FXML
-    private RadioButton choiceBRadio1;
-    @FXML
-    private RadioButton choiceCRadio1;
-    @FXML
-    private ToggleGroup choicesToggleGroup1;
+    private void buildOverview() {
+        contentVBox.getChildren().clear();
 
-    @FXML
-    private Label feedbackLabel1;
+        for (int i = 0; i < session.getTotalQuestions(); i++) {
 
+            ErrorMessage currentQuestion = session.getQuestions().get(i);
 
+            int chosenIndex = session.getChosenAnswers().get(i);
+            boolean correct = session.getCorrectnessHistory().get(i);
 
-    /*@FXML
-    public void initialize() { //I think I made this method optional, it was just to hardcode TEMPORARY messages
-        //Testing content, might refactor, change or delete later
-        questionTrackerLabel1.setText("Question 1 of 20");
-        detailsLabel1.setText("NetworkError #400\nRequest Timeout: The Wi-Fi went to make a sandwich."); //TODO: aghhhhhh not showing entirely
-        questionPromptLabel1.setText("What's the best advice here?");
+            VBox card = buildCard(currentQuestion, i + 1, chosenIndex, correct);
 
-        choiceARadio1.setText("Try again later");
-        choiceBRadio1.setText("Throw your router out the window");
-        choiceCRadio1.setText("Wait for the sandwich to finish");
-
-        feedbackLabel1.setText("✅ Correct!");
-
-        //Feedback hidden initially, I think we might not need these in Overview
-        feedbackLabel.setText("");
-        feedbackLabel.setVisible(true);
-        feedbackLabel.setManaged(false); //ensures layout won't be changed or reversed to default or whichever
-
-        feedbackLabel.setWrapText(true);
-    }*/
-
-    public void getNextQuestion(VBox vBox, BorderPane borderPane) throws IOException {
-        for(int i = 0; i < 5; i++ ) {
-            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("overview-view.fxml"));
-            Parent root = fxmlLoader.load();
+            contentVBox.getChildren().add(card);
+            contentVBox.getChildren().add(new Separator());
         }
     }
 
+    private ImageView buildIcon(ErrorMessage currentQuestion) {
+        String filename;
+
+        switch (currentQuestion.getOrigin()) {
+            case "NetworkError":
+                filename = "networkErrorIcon.png";
+                break;
+            case "UserError":
+                filename = "userErrorIcon.png";
+                break;
+            case "FileError":
+                filename = "fileErrorIcon.png";
+                break;
+            default:
+                filename = "introErrorIcon.png";
+        }
+
+        java.net.URL url = getClass().getResource("/icons/" + filename);
+
+        Image image;
+        if (url != null) {
+            image = new Image(url.toString());
+        } else {
+            System.out.println("WARNING: Could not load icon: " + filename);
+            image = new Image("");
+        }
+
+        ImageView icon = new ImageView(image);
+        icon.setFitWidth(40);
+        icon.setFitHeight(40);
+
+        return icon;
+    }
+
+    private VBox buildCard(ErrorMessage currentQuestion, int number, int chosenIndex, boolean isCorrect) {
+        VBox card = new VBox(6);
+        card.setPadding(new Insets(10));
+        card.setStyle("-fx-background-color: #FFFFFF; -fx-border-color: #D0D0D0; -fx-border-width: 1;");
+
+        //Header with icon and question number
+        HBox header = new HBox(10);
+        ImageView icon = buildIcon(currentQuestion);
+        Label headerLabel = new Label("Question " + number + " of " + session.getTotalQuestions());
+        header.getChildren().addAll(icon, headerLabel);
+
+        //Question text information
+        Label originAndCode = new Label(currentQuestion.getOrigin() + " #" + currentQuestion.getCode());
+        Label title = new Label(currentQuestion.getTitle());
+        Label details = new Label(currentQuestion.getDetails());
+        details.setWrapText(true);
+        Label prompt = new Label(currentQuestion.getPrompt());
+        prompt.setWrapText(true);
+
+        //Choices displayed
+        RadioButton choiceA = new RadioButton("A) " + currentQuestion.getChoices()[0]);
+        RadioButton choiceB = new RadioButton("B) " + currentQuestion.getChoices()[1]);
+        RadioButton choiceC = new RadioButton("C) " + currentQuestion.getChoices()[2]);
+
+        choiceA.setDisable(true);
+        choiceB.setDisable(true);
+        choiceC.setDisable(true);
+
+        //show what the user selected originally
+        if (chosenIndex == 0) {
+            choiceA.setSelected(true);
+        }
+        if (chosenIndex == 1) {
+            choiceB.setSelected(true);
+        }
+        if (chosenIndex == 2) {
+            choiceC.setSelected(true);
+        }
+
+        //feedback
+        Label feedback = new Label();
+        if (isCorrect) {
+            feedback.setText("Correct!");
+            feedback.setStyle("-fx-text-fill: green;");
+        } else {
+            char correctLetter = (char) ('A' + currentQuestion.getCorrectChoiceIndex());
+            feedback.setText("Incorrect. Correct answer: " + correctLetter);
+            feedback.setStyle("-fx-text-fill: red;");
+        }
+
+        card.getChildren().addAll(header, originAndCode, title, details, prompt, choiceA, choiceB, choiceC, feedback);
+
+        return card;
+    }
 }

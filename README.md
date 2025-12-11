@@ -10,7 +10,7 @@ Place the animated image of your project demo here!
 
 ## UML Diagram
 
-![UML Diagram](wireframes/UML_Diagram.drawio.png)
+![UML Diagram](wireframes/UMLDiagram.drawio.png)
 
 ## Wireframe
 

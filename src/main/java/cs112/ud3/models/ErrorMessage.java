@@ -82,7 +82,7 @@ public abstract class ErrorMessage {
 
     /*** CONSTRUCTOR METHODS ***/
     /**
-     * Default constructor, builds default ErrorMessage object
+     * Default constructor, builds default ErrorMessage object.
      */
     public ErrorMessage() {
         this(DEFAULT_CODE, DEFAULT_TITLE, DEFAULT_DETAILS, DEFAULT_RETRYABLE, DEFAULT_SEVERITY, DEFAULT_ORIGIN);
@@ -108,7 +108,7 @@ public abstract class ErrorMessage {
 
     /**
      * Copy constructor builds object with all data from ErrorMessage object provided. No
-     * changes made to original object, no shallow copying
+     * changes made to original object, no shallow copying.
      *
      * @param original ErrorMessage object to be copied
      */
@@ -154,7 +154,7 @@ public abstract class ErrorMessage {
 
 
     /**
-     * Sets a detailed, human-readable explanation of what went wrong
+     * Sets a detailed, human-readable explanation of what went wrong.
      *
      * @param details detailed description of what went wrong
      * @return true if the details is valid, false otherwise
@@ -169,7 +169,7 @@ public abstract class ErrorMessage {
     }
 
     /**
-     * Sets whether the operation can be retried
+     * Sets whether the operation can be retried.
      * Note: IRL, if severity is HIGH, retryability is typically not allowed as the error is already critical
      *
      * @param retryable whether the operation can be retried
@@ -184,7 +184,7 @@ public abstract class ErrorMessage {
     }
 
     /**
-     * Sets the level of severity/seriousness of the error
+     * Sets the level of severity/seriousness of the error.
      * Must match one of the valid values: LOW, MEDIUM, or HIGH
      *
      * @param severity the level of seriousness of an error
@@ -202,7 +202,7 @@ public abstract class ErrorMessage {
     }
 
     /**
-     * Sets where the error originated
+     * Sets where the error originated.
      * Must match one of the valid values: NetworkError, FileError, or UserError
      *
      * @param origin the source of the error
@@ -218,7 +218,7 @@ public abstract class ErrorMessage {
     }
 
     /**
-     * Sets all instance variables
+     * Sets all instance variables.
      *
      * @param code      	3-digit integer error code (100-999)
      * @param title     	short label describing the error
@@ -255,7 +255,7 @@ public abstract class ErrorMessage {
     }
 
     /**
-     * Gets a detailed, human-readable explanation of what went wrong
+     * Gets a detailed, human-readable explanation of what went wrong.
      *
      * @return detailed description of what went wrong
      */
@@ -264,7 +264,7 @@ public abstract class ErrorMessage {
     }
 
     /**
-     * Gets whether the operation can be retried
+     * Gets whether the operation can be retried.
      *
      * @return whether the operation can be retried
      */
@@ -273,7 +273,7 @@ public abstract class ErrorMessage {
     }
 
     /**
-     * Gets the level of severity/seriousness of the error
+     * Gets the level of severity/seriousness of the error.
      * Must match one of the valid values: LOW, MEDIUM, or HIGH
      *
      * @return the level of seriousness of an error
@@ -283,7 +283,7 @@ public abstract class ErrorMessage {
     }
 
     /**
-     * Gets where the error originated
+     * Gets where the error originated.
      * Must match one of the valid values: NetworkError, FileError, or UserError
      *
      * @return the source of the error
@@ -306,7 +306,7 @@ public abstract class ErrorMessage {
     }
 
     /**
-     * Compares this ErrorMessage to another to check if all data matches
+     * Compares this ErrorMessage to another to check if all data matches.
      *
      * @param other the object to compare with
      * @return true if both have the same values, false otherwise

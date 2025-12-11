@@ -5,7 +5,7 @@ package cs112.ud3.models;
  *
  * Represents a (mock) network-related error used in the Error Message Quiz.
  * Each instance selects one entry from this class's question bank (parallel arrays) by index,
- * including a numeric integer code, details, prompt, multiple-choice options, and the correct answer index
+ * including a numeric integer code, details, prompt, multiple-choice options, and the correct answer index.
  *
  *
  * Class Invariant:
@@ -100,7 +100,7 @@ public class NetworkError extends ErrorMessage {
 
     /*** CONSTRUCTOR METHODS ***/
     /**
-     * Default constructor, will default to the first question
+     * Default constructor, will default to the first question.
      */
     public NetworkError() {
         this(0); //avoids referencing an uninitialized variable
@@ -109,7 +109,7 @@ public class NetworkError extends ErrorMessage {
 
     /**
      * Full constructor builds object with all data for instance variables provided.
-     * If arguments are not valid, program shuts down with error message
+     * If arguments are not valid, program shuts down with error message.
      *
      * @param index
      */
@@ -121,7 +121,7 @@ public class NetworkError extends ErrorMessage {
 
     /**
      * Copy constructor builds object with all data from ErrorMessage object provided. No
-     * changes made to original object, no shallow copying
+     * changes made to original object, no shallow copying.
      *
      * @param original NetworkError object to be copied
      */
@@ -132,8 +132,8 @@ public class NetworkError extends ErrorMessage {
 
     /*** EXTRA METHODS ***/
     /**
-     * Validates that the provided question index is within range of the NetworkError question bank
-     * If the index is invalid, an IllegalArgumentException is thrown
+     * Validates that the provided question index is within range of the NetworkError question bank.
+     * If the index is invalid, an IllegalArgumentException is thrown.
      *
      * @param index the question index to validate
      * @return the validated index (if valid)
@@ -147,7 +147,7 @@ public class NetworkError extends ErrorMessage {
     }
 
     /**
-     * Gets the quiz prompt associated with the current NetworkError question
+     * Gets the quiz prompt associated with the current NetworkError question.
      *
      * @return the prompt text for this question
      */
@@ -158,7 +158,7 @@ public class NetworkError extends ErrorMessage {
 
     /**
      * Returns a copy of the multiple-choice options for the current question.
-     * A defensive copy is made so that the original CHOICES array cannot be modified outside this class
+     * A defensive copy is made so that the original CHOICES array cannot be modified outside this class.
      *
      * @return an array of Strings containing the answer choices
      */
@@ -171,7 +171,7 @@ public class NetworkError extends ErrorMessage {
     }
 
     /**
-     * Gets the index of the correct answer choice for the current NetworkError question
+     * Gets the index of the correct answer choice for the current NetworkError question.
      *
      * @return an integer representing the correct choice index (0=A, 1=B, 2=C)
      */
@@ -181,7 +181,7 @@ public class NetworkError extends ErrorMessage {
     }
 
     /**
-     * Returns the total number of NetworkError questions available in the question bank
+     * Returns the total number of NetworkError questions available in the question bank.
      *
      * @return the total number of questions stored in this class
      */

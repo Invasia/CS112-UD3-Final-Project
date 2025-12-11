@@ -19,6 +19,16 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
+/**
+ * QuizQuestionController.java - Controller for the quiz question view of the Error Message Quiz
+ *
+ * This controller manages displaying each quiz question, updating visual elements (icons and labels),
+ * handling user input via radio buttons, showing correctness feedback, and moving user through quiz flow.
+ * Each time the user submits an answer, the controller records the user's selected choice and feedback in the active QuizSession.
+ *
+ * @author Janelle Yambao <janelleyambao@gmail.com>
+ * @version 1.0
+ */
 public class QuizQuestionController {
     @FXML
     private ImageView errorIcon;
@@ -52,11 +62,27 @@ public class QuizQuestionController {
     //Feedback shown after 'Submit' is clicked and button becomes 'OK', otherwise not shown while 'Submit' button is active
     private boolean showingFeedback = false;
 
+    /**
+     * Sets the active QuizSession for this controller and loads first question.
+     *
+     * @param session the quiz session that stores all questions and user progress
+     */
     public void setSession(QuizSession session) {
         this.session = session;
         loadQuestion();
     }
 
+    /**
+     * Loads the current question onto the screen/window, resets all UI elements, and prepares interface for user interaction.
+     *
+     * Algorithm:
+     * - UPDATES question tracker label
+     * - DISPLAYS origin, code, titles, details and prompt
+     * - UPDATES radio-button text
+     * - RE-ENABLES choices and CLEARS selection
+     * - HIDES feedback until user clicks Submit
+     * - LOADS appropriate error icon
+     */
     private void loadQuestion() {
         ErrorMessage currentQuestion = session.getCurrentQuestion();
 
@@ -94,6 +120,12 @@ public class QuizQuestionController {
         updateIconFor(currentQuestion);
     }
 
+    /**
+     * Updates the ImageView icon to match the origin of the current error question.
+     * Each origin (NetworkError, UserError, FileError) maps to a specific PNG resource
+     *
+     * @param currentQuestion the question whose origin determines which icon is displayed
+     */
     private void updateIconFor(ErrorMessage currentQuestion) {
         String filename;
 
@@ -121,6 +153,15 @@ public class QuizQuestionController {
         errorIcon.setImage(new Image(getClass().getResourceAsStream(path)));
     }
 
+    /**
+     * Handles the Submit button in the quiz question view screen.
+     *
+     * Submit phase: user's choice is recorded then frozen, and feedback is shown
+     * OK phase: stays on same window, progresses to next question or show results screen
+     *
+     * @param actionEvent the event triggered when the user clicks the Submit button
+     * @throws IOException if FXML file cannot be loaded
+     */
     @FXML
     protected void onSubmitButtonClicked(ActionEvent actionEvent) throws IOException {
         if (!showingFeedback) {
@@ -176,6 +217,12 @@ public class QuizQuestionController {
         }
     }
 
+    /**
+     * Loads and displays results screen when quiz has ended.
+     *
+     * @param actionEvent event source used to retrieve the window
+     * @throws IOException if FXML file cannot be loaded
+     */
     protected void loadResultsScreen(ActionEvent actionEvent) throws IOException {
         FXMLLoader loader = new FXMLLoader(MainApplication.class.getResource("results-view.fxml"));
         Scene resultsScene = new Scene(loader.load());
@@ -188,6 +235,10 @@ public class QuizQuestionController {
         window.show();
     }
 
+    /**
+     * Initializes the controller before the first question loads.
+     * Submit button is disabled until user selects a radio button.
+     */
     @FXML
     public void initialize() {
         //Submit disabled until user selects choice/radio button
@@ -202,8 +253,5 @@ public class QuizQuestionController {
 
         feedbackLabel.setWrapText(true);
     }
-
-
-
 }
 

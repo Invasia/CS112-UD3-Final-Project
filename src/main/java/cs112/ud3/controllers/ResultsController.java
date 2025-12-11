@@ -13,6 +13,17 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
+
+/**
+ * ResultsController.java - Controller for the results view of the Error Message Quiz
+ *
+ * This controller manages the final results screen shown after the user completes all quiz questions.
+ * It displays the user's score, can reveal humorous diagnosis and advice messages,
+ * allows the user to generate a full quiz overview report, and provide an option to retry the quiz.
+ *
+ * @author Janelle Yambao <janelleyambao@gmail.com>
+ * @version 1.0
+ */
 public class ResultsController {
     @FXML
     private Label quizCompleteBannerLabel;
@@ -35,6 +46,11 @@ public class ResultsController {
     private QuizSession session;
 
 
+    /**
+     * Sets the completed QuizSession for this controller and initializes results view.
+     *
+     * @param session the completed quiz session that stores all questions and user progress
+     */
     public void setSession(QuizSession session) {
         this.session = session;
 
@@ -51,6 +67,17 @@ public class ResultsController {
         adviceLabel.setManaged(false);
     }
 
+
+
+
+    /**
+     * Helper methods that reveals either diagnosis or advice message.
+     * Label becomes visible after button is clicked and hidden.
+     *
+     * @param label     the label that will display the message text
+     * @param button    the button that should be hidden after the message appears
+     * @param text      the message content to display
+     */
     //Notice two buttons behave the same...
     private void revealMessage(Label label, Button button, String text) {
         label.setText(text);
@@ -62,6 +89,10 @@ public class ResultsController {
         button.setManaged(false);
     }
 
+    /**
+     * Handles the respective Display button besides Diagnosis label by retrieving the appropriate message
+     * based on user's score and displaying it in results screen.
+     */
     @FXML
     protected void onDiagnosisButtonClicked() {
         ErrorMessage sample = session.getQuestions().get(0);
@@ -69,6 +100,10 @@ public class ResultsController {
         revealMessage(diagnosisLabel, displayDiagnosisButton, diagnosisText);
     }
 
+    /**
+     * Handles the respective Display button besides Advice label by retrieving the appropriate message
+     * based on user's score and displaying it in results screen.
+     */
     @FXML
     protected void onAdviceButtonClicked() {
         ErrorMessage sample = session.getQuestions().get(0);
@@ -76,6 +111,12 @@ public class ResultsController {
         revealMessage(adviceLabel, displayAdviceButton, adviceText);
     }
 
+    /**
+     * Handles the Report button by allowing user to open the quiz overview window as a popup.
+     * The overview window shows all questions, the user's chosen answers, and whether each answer was correct.
+     *
+     * @throws IOException if FXML file cannot be loaded
+     */
     @FXML
     protected void onReportButtonClicked() throws IOException {
         FXMLLoader loader = new FXMLLoader(MainApplication.class.getResource("overview-view.fxml"));
@@ -94,6 +135,12 @@ public class ResultsController {
         popup.showAndWait();
     }
 
+    /**
+     * Handles the Retry button by creating a new QuizSession and loading the first question view.
+     * Current window is replaced with new quiz scene.
+     *
+     * @throws IOException if FXML file cannot be loaded
+     */
     @FXML
     protected void onRetryButtonClicked() throws IOException {
         QuizSession newSession = new QuizSession();

@@ -15,16 +15,30 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-
+/**
+ * StartupController.java - Controller for the quiz introduction/start up screen
+ *
+ * This controller manages the first view of the user sees when launching the Error Message Quiz program.
+ * It displays an introductory icon and witty false error message, and waits for the user to click OK.
+ *
+ * @author Janelle Yambao <janelleyambao@gmail.com>
+ * @version 1.0
+ */
 public class StartupController {
 
-@FXML
-ImageView introErrorIcon;
-@FXML
-Label introErrorMessageLabel;
-@FXML
-Button okButton;
+    @FXML
+    ImageView introErrorIcon;
+    @FXML
+    Label introErrorMessageLabel;
+    @FXML
+    Button okButton;
 
+    /**
+     * Handles the OK button in the startup screen by loading quiz question screen.
+     *
+     * @param actionEvent the event triggered when the user clicks the OK button
+     * @throws IOException if FXML file cannot be loaded
+     */
     @FXML
     protected void onOKButtonClicked(ActionEvent actionEvent) throws IOException {
         //get quiz questions as new scene via FXMLLoader (not static .load() method)

@@ -14,6 +14,15 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
+/**
+ * OverviewController.java - Controller for the quiz overview/report window
+ *
+ * This controller builds a scrollable list of questions formatted as "cards" (each card containing: the question icon,
+ * the error origin and code, question title, details, prompt, user's selected answer, and whether it was correct/incorrect.
+ *
+ * @author Janelle Yambao <janelleyambao@gmail.com>
+ * @version 1.0
+ */
 public class OverviewController {
     @FXML
     private ScrollPane scrollPane;
@@ -22,6 +31,11 @@ public class OverviewController {
 
     private QuizSession session;
 
+    /**
+     * Sets the completed QuizSession and immediately builds the overview cards.
+     *
+     * @param session the completed quiz session that stores all questions and user progress
+     */
     public void setSession(QuizSession session) {
         this.session = session;
 
@@ -29,6 +43,16 @@ public class OverviewController {
         buildOverview();
     }
 
+    /**
+     * Builds the full scrollable overview by clearing old content and generating a styled card for each quiz question
+     *
+     * Algorithm:
+     * - CLEARS any existing items in the VBox
+     * - Configures layout spacing and ScrollPane width behavior
+     * - ITERATES through all questions in the QuizSession
+     * - CREATES a card (VBox) for each question using buildCard()
+     * - Inserts visual separators between cards
+     */
     private void buildOverview() {
         contentVBox.getChildren().clear();
         contentVBox.setSpacing(15);
@@ -49,6 +73,12 @@ public class OverviewController {
         }
     }
 
+    /**
+     * Builds and returns an ImageView containing the appropriate icon for the given question, based on its origin type.
+     *
+     * @param currentQuestion the question whose origin determines which icon is displayed
+     * @return ImageView containing the loaded icon
+     */
     private ImageView buildIcon(ErrorMessage currentQuestion) {
         String filename;
 
@@ -92,6 +122,15 @@ public class OverviewController {
         return icon;
     }
 
+    /**
+     * Builds a fully-styled question card via VBox
+     *
+     * @param currentQuestion   the ErrorMessage representing the question content
+     * @param number            then question number (1-20)
+     * @param chosenIndex       the index of the answer the user originally selected
+     * @param isCorrect         whether the user's answer to this question was correct
+     * @return VBox representing a styled "overview card"
+     */
     private VBox buildCard(ErrorMessage currentQuestion, int number, int chosenIndex, boolean isCorrect) {
         VBox card = new VBox(6);
         card.setPadding(new Insets(10));

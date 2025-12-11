@@ -330,8 +330,8 @@ public abstract class ErrorMessage {
 
     /*** EXTRA METHODS ***/
     /**
-     * Helper method used internally by setter methods to verify that
-     * a given candidate value is one of the allowed/valid options defined in a constant array.
+     * Helper method used internally by setter methods to verify that a given candidate value
+     * is one of the allowed/valid options defined in a constant array.
      *
      * @param allowedValues		array of permitted values (e.g. VALID_SEVERITY or VALID ORIGIN)
      * @param candidate 		the value being validated before assignment

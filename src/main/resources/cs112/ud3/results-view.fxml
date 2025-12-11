@@ -19,8 +19,8 @@
         </VBox>
         <GridPane layoutX="7.0" layoutY="184.0" prefHeight="90.0" prefWidth="488.0">
             <columnConstraints>
-                <ColumnConstraints hgrow="ALWAYS" maxWidth="295.0" minWidth="10.0" prefWidth="183.6" />
-                <ColumnConstraints hgrow="ALWAYS" maxWidth="518.0" minWidth="10.0" prefWidth="304.79999999999995" />
+                <ColumnConstraints halignment="LEFT" hgrow="NEVER" maxWidth="100.0" minWidth="10.0" prefWidth="120" />
+                <ColumnConstraints halignment="LEFT" hgrow="ALWAYS" maxWidth="518.0" minWidth="10.0" prefWidth="304.79999999999995" />
             </columnConstraints>
             <rowConstraints>
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="ALWAYS" />
@@ -28,8 +28,11 @@
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="ALWAYS" />
             </rowConstraints>
             <children>
-                <Label fx:id="diagnosisLabel" text="Diagnosis:" wrapText="true" GridPane.rowIndex="1" />
-                <Label fx:id="adviceLabel" text="Advice:" wrapText="true" GridPane.rowIndex="2" />
+                <Label text="Diagnosis:" GridPane.rowIndex="1" maxWidth="-1" />
+                <Label text="Advice:" GridPane.rowIndex="2" maxWidth="-1" />
+
+                <Label fx:id="diagnosisLabel" text="" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1" maxWidth="Infinity" />
+                <Label fx:id="adviceLabel" text="" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="2" maxWidth="Infinity" />
                 <Button fx:id="displayDiagnosisButton" mnemonicParsing="false" onAction="#onDiagnosisButtonClicked" prefWidth="80.0" text="Display" GridPane.columnIndex="1" GridPane.rowIndex="1">
                <GridPane.margin>
                   <Insets />

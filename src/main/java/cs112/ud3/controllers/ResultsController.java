@@ -59,12 +59,10 @@ public class ResultsController {
 
         //Diagnosis/Advice is hidden until buttons are clicked
         diagnosisLabel.setWrapText(true);
-        diagnosisLabel.setVisible(false);
-        diagnosisLabel.setManaged(false);
+
 
         adviceLabel.setWrapText(true);
-        adviceLabel.setVisible(false);
-        adviceLabel.setManaged(false);
+
     }
 
 

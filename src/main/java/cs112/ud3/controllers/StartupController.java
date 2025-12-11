@@ -18,7 +18,7 @@ import java.io.IOException;
 /**
  * StartupController.java - Controller for the quiz introduction/start up screen
  *
- * This controller manages the first view of the user sees when launching the Error Message Quiz program.
+ * This controller manages the first view the user sees when launching the Error Message Quiz program.
  * It displays an introductory icon and witty false error message, and waits for the user to click OK.
  *
  * @author Janelle Yambao <janelleyambao@gmail.com>

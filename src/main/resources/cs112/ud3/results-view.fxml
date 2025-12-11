@@ -2,6 +2,7 @@
 
 <?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
@@ -9,18 +10,36 @@
     <children>
         <VBox alignment="CENTER" prefHeight="213.0" prefWidth="614.0">
             <children>
-                <Label fx:id="quizCompleteBannerLabel" text="QUIZ COMPLETE">
+            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+               <children>
+                  <ImageView fx:id="leftCelebrationGif" fitHeight="120.0" fitWidth="120.0" pickOnBounds="true" preserveRatio="true">
+                     <HBox.margin>
+                        <Insets right="60.0" />
+                     </HBox.margin>
+                  </ImageView>
+                      <Label fx:id="quizCompleteBannerLabel" text="QUIZ COMPLETE">
+                     <font>
+                        <Font name="Segoe UI Black" size="16.0" />
+                     </font>
+                  </Label>
+                  <ImageView fx:id="rightCelebrationGif" fitHeight="120.0" fitWidth="120.0" pickOnBounds="true" preserveRatio="true">
+                     <HBox.margin>
+                        <Insets left="60.0" />
+                     </HBox.margin>
+                  </ImageView>
+               </children>
+            </HBox>
+                <Label fx:id="yourScoreLabel" text="Your Score:">
                <font>
-                  <Font name="Segoe UI Black" size="16.0" />
+                  <Font name="Segoe UI Semibold" size="13.0" />
                </font></Label>
-                <Label fx:id="yourScoreLabel" text="Your Score:" />
                 <Label fx:id="scoreLabel" text="0/20" />
             </children>
         </VBox>
         <GridPane layoutX="7.0" layoutY="184.0" prefHeight="90.0" prefWidth="488.0">
             <columnConstraints>
-                <ColumnConstraints halignment="LEFT" hgrow="NEVER" maxWidth="100.0" minWidth="10.0" prefWidth="120" />
-                <ColumnConstraints halignment="LEFT" hgrow="ALWAYS" maxWidth="518.0" minWidth="10.0" prefWidth="304.79999999999995" />
+                <ColumnConstraints halignment="LEFT" hgrow="NEVER" maxWidth="100.0" minWidth="10.0" prefWidth="77.0" />
+                <ColumnConstraints halignment="LEFT" hgrow="ALWAYS" maxWidth="518.0" minWidth="10.0" prefWidth="405.8" />
             </columnConstraints>
             <rowConstraints>
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="ALWAYS" />
@@ -28,17 +47,26 @@
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="ALWAYS" />
             </rowConstraints>
             <children>
-                <Label text="Diagnosis:" GridPane.rowIndex="1" maxWidth="-1" />
-                <Label text="Advice:" GridPane.rowIndex="2" maxWidth="-1" />
+                <Label maxWidth="-1" text="Diagnosis:" GridPane.rowIndex="1">
+               <font>
+                  <Font name="Segoe UI Semibold" size="12.0" />
+               </font></Label>
+                <Label maxWidth="-1" text="Advice:" GridPane.rowIndex="2">
+               <font>
+                  <Font name="Segoe UI Semibold" size="12.0" />
+               </font></Label>
 
-                <Label fx:id="diagnosisLabel" text="" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1" maxWidth="Infinity" />
-                <Label fx:id="adviceLabel" text="" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="2" maxWidth="Infinity" />
+                <Label fx:id="diagnosisLabel" maxWidth="Infinity" text="" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                <Label fx:id="adviceLabel" maxWidth="Infinity" text="" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                 <Button fx:id="displayDiagnosisButton" mnemonicParsing="false" onAction="#onDiagnosisButtonClicked" prefWidth="80.0" text="Display" GridPane.columnIndex="1" GridPane.rowIndex="1">
                <GridPane.margin>
                   <Insets />
                </GridPane.margin></Button>
                 <Button fx:id="displayAdviceButton" mnemonicParsing="false" onAction="#onAdviceButtonClicked" prefWidth="80.0" text="Display" GridPane.columnIndex="1" GridPane.rowIndex="2" />
             </children>
+         <padding>
+            <Insets left="5.0" />
+         </padding>
         </GridPane>
         <VBox alignment="CENTER_RIGHT" layoutX="7.0" layoutY="274.0" prefHeight="34.0" prefWidth="600.0">
             <children>
@@ -49,6 +77,9 @@
                 </Button>
                 <Button fx:id="retryQuizButton" mnemonicParsing="false" onAction="#onRetryButtonClicked" prefWidth="80.0" text="Retry" />
             </children>
+         <padding>
+            <Insets bottom="10.0" right="5.0" />
+         </padding>
         </VBox>
     </children>
 </AnchorPane>

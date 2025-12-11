@@ -8,6 +8,8 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
@@ -27,6 +29,10 @@ import java.io.IOException;
 public class ResultsController {
     @FXML
     private Label quizCompleteBannerLabel;
+    @FXML
+    private ImageView leftCelebrationGif;
+    @FXML
+    private ImageView rightCelebrationGif;
     @FXML
     private Label yourScoreLabel;
     @FXML
@@ -53,6 +59,12 @@ public class ResultsController {
      */
     public void setSession(QuizSession session) {
         this.session = session;
+
+        Image leftGif = new Image(MainApplication.class.getResource("/icons/maracaDog.gif").toExternalForm());
+        leftCelebrationGif.setImage(leftGif);
+
+        Image rightGif = new Image(MainApplication.class.getResource("/icons/maracaDogFlipped.gif").toExternalForm());
+        rightCelebrationGif.setImage(rightGif);
 
         //Score is filled in immediately
         scoreLabel.setText(session.getScore() + "/" + session.getTotalQuestions());

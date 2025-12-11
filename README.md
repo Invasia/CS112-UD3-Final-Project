@@ -10,8 +10,19 @@ Place the animated image of your project demo here!
 
 ## UML Diagram
 
-Place your UML diagram image here! Make sure they're updated to be accurate to your final project!
+![UML Diagram](wireframes/UML_Diagram.drawio.png)
 
 ## Wireframe
 
-Place your wireframe image(s) here! Make sure they're updated to be accurate to your final project!
+Starting Screen
+![Starting Screen](wireframes/StartScreen.drawio.png)
+
+<br><br>
+
+Question Template
+![Question Template](wireframes/QuestionTemplateScene.drawio.png)
+
+<br><br>
+
+End Results (Report window will be shown in UD3)
+![End Results](wireframes/EndResultsScreen.drawio.png)

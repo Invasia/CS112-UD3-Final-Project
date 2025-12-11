@@ -1,12 +1,23 @@
 # Unit Deliverable 3 - Final Project
 
-Feel free to edit this file to contain a description of your project, as well as your UML diagram and GUI wireframe images. You can simply add them to your project directory and use a relative path, or upload them to [imgur](https://imgur.com/upload).
+The Error Message Quiz is an interactive JavaFX application that quizzes the user on humorously fictional computer errors.
+  1. The application loads mock error data from the model classes (`UserError`, `FileError`, `NetworkError`) with the help of a wrapper class called `QuizSession`
+  2. The program displays each question in the same window/stage and allowing the user to progress once they choosen an answer and hit **Submit**
+  3. Results (user's score) are shown once the quiz has ended
 
-Use [Markdown](https://gist.github.com/cuonggt/9b7d08a597b167299f0d) to format appropriately. 
+In the end screen, users can view their score, reveal a witty messaged diagnosis and/or advice, access an overview of all the questions and review which ones they got right or wrong, or retry the quiz!
+
+# Inspiration
+
+*"Not much inspiration drawn, I just asked ChatGPT for ideas and I liked the sound of doing an Error Message quiz with false/witty errors. Reminds of those niche internet moments where people online would like to create silly made-up errors on their webpages."*
+
+<br><br>
 
 ## Demo
 
 ![errorQuizDemo](https://github.com/user-attachments/assets/21b8004a-eb49-4fd3-bb7b-0dbf45168ede)
+
+<br><br>
 
 ## UML Diagram
 
